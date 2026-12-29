@@ -1,0 +1,11 @@
+{
+  "name": "sharma-ji-ka-beta",
+  "version": "1.0.0",
+  "description": "Zero-dependency playable arcade survival game set at an Indian wedding mandap.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test-logic.mjs",
+    "build": "node scripts/bundle.mjs"
+  }
+}

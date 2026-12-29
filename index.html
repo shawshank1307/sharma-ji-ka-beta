@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sharma Ji Ka Beta — Wedding Survival Arcade</title>
+  <meta
+    name="description"
+    content="Survive 60 seconds of nosy Indian wedding relatives, dodge Sharma Ji, and unlock the Chaat Counter!"
+  />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="desktop-fairy-backdrop" aria-hidden="true">
+    <span class="backdrop-light bl-1"></span>
+    <span class="backdrop-light bl-2"></span>
+    <span class="backdrop-light bl-3"></span>
+    <span class="backdrop-light bl-4"></span>
+    <span class="backdrop-light bl-5"></span>
+    <span class="backdrop-light bl-6"></span>
+  </div>
+
+  <main class="game-shell" id="game-shell">
+    <div class="wedding-canopy" id="wedding-canopy" aria-hidden="true"></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+    <!-- START SCREEN -->
+    <section id="screen-start" class="screen screen-start is-active" aria-labelledby="game-title">
+      <button
+        id="btn-mute-start"
+        data-mute-btn
+        type="button"
+        class="mute-btn screen-mute-corner"
+        aria-label="Mute sound effects"
+        aria-pressed="false"
+        title="Toggle sound (M)"
+      >
+        <span data-mute-icon aria-hidden="true">🔊</span>
+      </button>
+      <div class="start-hero">
+        <div class="start-crest" id="start-crest" aria-hidden="true"></div>
+        <p class="start-eyebrow">SHAADI MANDAP SURVIVAL</p>
+        <h1 id="game-title" class="game-title">Sharma Ji Ka Beta</h1>
+        <p class="start-tagline">Survive the rishtedaar gauntlet before the Chaat Counter opens.</p>
+      </div>
+
+      <ul class="rule-list" aria-label="How to play">
+        <li class="rule-item">
+          <span class="rule-icon" aria-hidden="true">🍲</span>
+          <div>
+            <strong>Survive 60s + Beat Sharma Ji</strong>
+            <span>Protect your Izzat till the Chaat stall opens, then clear Sharma Ji’s 3-streak checkpost.</span>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-icon" aria-hidden="true">🧠</span>
+          <div>
+            <strong>Read the Personality Clue</strong>
+            <span>Match each relative’s vibe—and don’t repeat any excuse used in the last 3 turns!</span>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-icon" aria-hidden="true">📞</span>
+          <div>
+            <strong>1× Fake Phone Call Escape</strong>
+            <span>Stuck in a corner? Trigger an urgent call once per round to slip away safely.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="start-actions">
+        <button id="btn-start" type="button" class="arcade-btn arcade-btn-primary btn-start">
+          Start Wedding Survival
+        </button>
+        <p class="keyboard-hint">Keys: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> excuse · <kbd>Space</kbd> call · <kbd>M</kbd> mute</p>
+      </div>
+    </section>
+
+    <!-- PLAY SCREEN -->
+    <section id="screen-play" class="screen screen-play" aria-label="Gameplay arena" hidden>
+      <header class="play-hud">
+        <div class="hud-top-row">
+          <div class="izzat-block">
+            <div class="izzat-labels">
+              <span class="hud-label">IZZAT</span>
+              <span id="hud-izzat-badge" class="izzat-badge">100%</span>
+            </div>
+            <div class="izzat-track" role="progressbar" aria-label="Izzat meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="hud-izzat-track">
+              <div class="izzat-fill" id="hud-izzat-fill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="hud-right-group">
+            <div class="score-pill" aria-live="polite">
+              <span class="score-pill-label">PTS</span>
+              <span id="hud-score" class="tabular-num">0</span>
+            </div>
+            <div class="combo-pill" id="hud-combo" aria-live="polite">x0</div>
+            <button
+              id="btn-mute"
+              data-mute-btn
+              type="button"
+              class="mute-btn"
+              aria-label="Mute sound effects"
+              aria-pressed="false"
+              title="Toggle sound (M)"
+            >
+              <span id="mute-icon" data-mute-icon aria-hidden="true">🔊</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chaat-progress-row">
+          <span class="chaat-label">60s → Chaat Counter</span>
+          <div class="chaat-track">
+            <div class="chaat-fill" id="hud-chaat-fill" style="width: 0%"></div>
+          </div>
+          <span id="hud-timer" class="chaat-countdown tabular-num">🍲 60s</span>
+        </div>
+
+        <div id="boss-banner" class="boss-banner" hidden>
+          <span class="boss-banner-text">🚨 BOSS ROUND — Chaat Stall Blocked!</span>
+          <span class="boss-pips" id="boss-pips" aria-label="Boss streak 0 of 3">○ ○ ○</span>
+        </div>
+      </header>
+
+      <div class="arena-center">
+        <article class="relative-card" id="relative-card">
+          <div class="feedback-chip" id="feedback-chip" hidden></div>
+
+          <div class="relative-header">
+            <div class="portrait-frame" id="relative-portrait"></div>
+            <div class="relative-meta">
+              <h2 id="relative-name" class="relative-name">Sweety Bua</h2>
+              <p id="relative-relation" class="relative-relation">Wedding Broadcast HQ</p>
+              <span id="personality-clue" class="personality-badge badge-gossip">
+                ☕ Gossip Hunter • Loves cousin drama
+              </span>
+            </div>
+          </div>
+
+          <div class="speech-stage">
+            <div class="speech-bubble" id="speech-bubble">
+              <p id="question-text" class="question-text">...</p>
+            </div>
+            <div class="reaction-bubble" id="reaction-bubble" hidden aria-live="polite"></div>
+          </div>
+
+          <div class="question-timer-track" aria-hidden="true">
+            <div class="question-timer-fill" id="question-timer-fill" style="width: 100%"></div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="thumb-zone" aria-label="Excuse choices">
+        <div class="excuse-list" id="excuse-list">
+          <button type="button" class="arcade-btn excuse-btn" data-index="0">
+            <span class="excuse-hotkey" aria-hidden="true">1</span>
+            <span class="excuse-text">...</span>
+            <span class="cooldown-pill" hidden>⏳ Recent</span>
+          </button>
+          <button type="button" class="arcade-btn excuse-btn" data-index="1">
+            <span class="excuse-hotkey" aria-hidden="true">2</span>
+            <span class="excuse-text">...</span>
+            <span class="cooldown-pill" hidden>⏳ Recent</span>
+          </button>
+          <button type="button" class="arcade-btn excuse-btn" data-index="2">
+            <span class="excuse-hotkey" aria-hidden="true">3</span>
+            <span class="excuse-text">...</span>
+            <span class="cooldown-pill" hidden>⏳ Recent</span>
+          </button>
+        </div>
+
+        <button id="btn-fake-call" type="button" class="arcade-btn arcade-btn-call">
+          <span class="call-icon" aria-hidden="true">📞</span>
+          <span id="fake-call-label">Fake Phone Call (1 left)</span>
+        </button>
+      </footer>
+
+      <!-- INCOMING FAKE CALL OVERLAY -->
+      <div id="overlay-phone" class="game-overlay" hidden role="status" aria-live="assertive">
+        <div class="overlay-card phone-toast">
+          <div class="phone-ring-badge" aria-hidden="true">📲</div>
+          <p class="overlay-kicker">INCOMING URGENT CALL</p>
+          <h3 class="overlay-title">“Boss / Client Calling!”</h3>
+          <p class="overlay-sub">Smooth exit! Combo intact &amp; excuse cooldown safe.</p>
+        </div>
+      </div>
+
+      <!-- BOSS INTRO OVERLAY -->
+      <div id="overlay-boss" class="game-overlay" hidden role="status" aria-live="assertive">
+        <div class="overlay-card boss-intro-card">
+          <div class="boss-intro-portrait" id="boss-intro-portrait"></div>
+          <p class="overlay-kicker boss-kicker">CHAAT COUNTER LOCKED</p>
+          <h3 class="overlay-title">Sharma Ji Approaches!</h3>
+          <p class="overlay-sub">Answer <strong>3 in a row</strong> right to open the Chaat Counter!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="screen-end" class="screen screen-end" aria-labelledby="end-rank-title" hidden>
+      <button
+        id="btn-mute-end"
+        data-mute-btn
+        type="button"
+        class="mute-btn screen-mute-corner"
+        aria-label="Mute sound effects"
+        aria-pressed="false"
+        title="Toggle sound (M)"
+      >
+        <span data-mute-icon aria-hidden="true">🔊</span>
+      </button>
+      <div class="end-banner">
+        <p id="end-status-kicker" class="end-kicker">CHAAT COUNTER UNLOCKED!</p>
+        <div class="end-score-wrap">
+          <span class="end-score-label">FINAL SCORE</span>
+          <strong id="end-score" class="end-score tabular-num">0</strong>
+        </div>
+        <span id="end-rank-title" class="end-rank-badge">Shaadi Chaat Survivor</span>
+        <p id="end-rank-subtitle" class="end-rank-subtitle">...</p>
+      </div>
+
+      <div class="end-stats-row">
+        <div class="stat-box">
+          <span class="stat-val tabular-num" id="stat-survived">0s</span>
+          <span class="stat-lbl">Survived</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val tabular-num" id="stat-dodged">0</span>
+          <span class="stat-lbl">Dodged</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val tabular-num" id="stat-combo">x0</span>
+          <span class="stat-lbl">Best Combo</span>
+        </div>
+      </div>
+
+      <div class="end-spotlight" id="end-spotlight">
+        <div class="end-visual" id="end-visual"></div>
+        <div class="end-spotlight-copy">
+          <p id="end-spotlight-label" class="end-spotlight-label">CAUGHT BY</p>
+          <h3 id="end-spotlight-name" class="end-spotlight-name">Sweety Bua</h3>
+          <p id="end-spotlight-quote" class="end-spotlight-quote">...</p>
+        </div>
+      </div>
+
+      <div class="end-actions">
+        <button id="btn-play-again" type="button" class="arcade-btn arcade-btn-primary">
+          Play again
+        </button>
+        <a
+          id="btn-share-wa"
+          class="arcade-btn arcade-btn-whatsapp"
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Share on WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="dist/game.bundle.js"></script>
+</body>
+</html>
